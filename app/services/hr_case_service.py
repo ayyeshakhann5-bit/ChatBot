@@ -1,0 +1,24 @@
+from app.database.database import SessionLocal
+from app.models.hr_case import HRCase
+from app.services.exceptions import HRCaseNotFoundError
+
+def get_hr_case_details(case_id:int):
+  db=SessionLocal()
+  try:
+    hrcase=db.query(HRCase).filter(
+      HRCase.case_id==case_id
+    ).first()
+    
+    if hrcase is None:
+      raise HRCaseNotFoundError("HRCase Not Found")
+      
+    return{
+        "case_id":hrcase.case_id,
+        "employee_id":hrcase.employee_id,
+        "subject":hrcase.subject,
+        "description":hrcase.description,
+        "status":hrcase.status
+      }
+      
+  finally:
+    db.close()    

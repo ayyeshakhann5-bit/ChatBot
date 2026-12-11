@@ -1,4 +1,6 @@
-from pydantic import BaseModel,Field
+from typing import Optional
+
+from pydantic import BaseModel,Field,ConfigDict
 
 class ChatRequest(BaseModel):
   employee_id:int=Field(gt=0)
@@ -8,3 +10,17 @@ class ChatResponse(BaseModel):
   employee_id:int
   user_message:str
   response:str
+  
+class EmployeeProfileResponse(BaseModel):
+  model_config=ConfigDict(from_attributes=True)
+  employee_id:int
+  name:str
+  email:str
+  department:Optional[str]=None  
+  
+class HRCaseResponse(BaseModel):
+  case_id:int
+  employee_id:int
+  subject:str
+  description:str
+  status:str  
