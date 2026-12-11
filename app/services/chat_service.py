@@ -1,4 +1,8 @@
+import logging
 
+logging.basicConfig(level=logging.INFO)
+
+logger=logging.getLogger(__name__)
 from app.services.exceptions import EmployeeNotFoundError
 employees={
   101:"Ayesha",
@@ -7,7 +11,9 @@ employees={
 }
 
 def process_chat(employee_id:int,message:str):
+  logger.info("Processing chat request")
   if employee_id not in employees:
+    logger.warning("Chat request failed: employee not found")
     raise EmployeeNotFoundError("Employee Not Found")
 
   return{

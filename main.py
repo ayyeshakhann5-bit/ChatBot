@@ -1,13 +1,33 @@
 from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse
 from app.services.exceptions import EmployeeNotFoundError
-from app.schemas.chat_schema import ChatRequest,ChatResponse
 from app.routes.chat import router
+import logging
+import time
+
+logging.basicConfig(level=logging.INFO)
+logger=logging.getLogger(__name__)
+
+
 
 app=FastAPI(
   title=  "Enterprise HR Chatbot",
   description="AI-powered HR Employee Support API"
 )
+
+@app.middleware("http")
+async def log_requests(request:Request,call_next):
+  start_time=time.time()
+  logger.info(f"Request Received:{request.method} {request.url.path}")
+  
+  response=await call_next(request)
+  
+  process_time=time.time()-start_time
+  
+  logger.info(f"Response status:{response.status_code},"
+              f"Time:{process_time:.4f} seconds")
+  
+  return response
 
 @app.exception_handler(EmployeeNotFoundError)
 async def employee_not_found(
