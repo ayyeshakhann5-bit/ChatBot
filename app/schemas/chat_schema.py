@@ -27,3 +27,14 @@ class HRCaseResponse(BaseModel):
   
 class UpdateHRCaseStatusRequest(BaseModel):
   new_status:Literal["Open", "In Progress", "Closed"]
+  
+  
+class PayrollResponse(BaseModel):
+  payroll_id:int
+  employee_id:int
+  month:Literal["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  year:int
+  basic_salary:float
+  allowances:float
+  deductions:float  
+  net_salary:float  

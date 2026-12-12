@@ -3,3 +3,6 @@ class EmployeeNotFoundError(Exception):
 
 class HRCaseNotFoundError(Exception):
   pass
+
+class PayrollNotFound(Exception):
+  pass

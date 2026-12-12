@@ -1,8 +1,9 @@
 from fastapi import APIRouter
-from app.schemas.chat_schema import ChatResponse,ChatRequest,EmployeeProfileResponse,HRCaseResponse,UpdateHRCaseStatusRequest
+from app.schemas.chat_schema import ChatResponse,ChatRequest,EmployeeProfileResponse,HRCaseResponse,UpdateHRCaseStatusRequest,PayrollResponse
 from app.services.chat_service import process_chat
 from app.services.employee_service import get_employee_profile
 from app.services.hr_case_service import get_hr_case_details,update_hr_case_status
+from app.services.payroll_service import get_payroll_details
 
 router=APIRouter()
 
@@ -30,4 +31,10 @@ def update_status(case_id:int,request:UpdateHRCaseStatusRequest):
   return update_hr_case_status(
     case_id=case_id,
     new_status=request.new_status
+  )
+  
+@router.get("/payroll",response_model=PayrollResponse)
+def payroll_details(payroll_id:int):
+  return get_payroll_details(
+    payroll_id=payroll_id,
   )
