@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String,ForeignKey,Float
+from sqlalchemy.orm import relationship
 from app.database.database import Base
 from app.models.employee import Employee
 
@@ -12,3 +13,8 @@ class Payroll(Base):
   allowances=Column(Float)
   deductions=Column(Float)
   net_salary=Column(Float)
+  
+  employee = relationship(
+    "Employee",
+    back_populates="payroll_records"
+)

@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String
+from sqlalchemy.orm import relationship
 from app.database.database import Base
 
 class Employee(Base):
@@ -7,3 +8,9 @@ class Employee(Base):
   name=Column(String(100),nullable=False)
   email=Column(String(150),unique=True,nullable=False)
   department=Column(String(100),nullable=True)
+  
+  cases = relationship("HRCase", back_populates="employee")  
+  payroll_records = relationship(
+    "Payroll",
+    back_populates="employee"
+)
