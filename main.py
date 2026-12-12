@@ -49,7 +49,10 @@ async def hr_case_not_found(
     status_code=404,
     content={"details":str(exc)}
   )
+  
+
 app.include_router(router)
+
 
 
 

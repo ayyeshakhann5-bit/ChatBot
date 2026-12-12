@@ -1,5 +1,6 @@
 from sqlalchemy import Column,Integer,String,ForeignKey
 from app.database.database import Base
+from app.models.employee import Employee
 
 class HRCase(Base):
   __tablename__="hr_cases"

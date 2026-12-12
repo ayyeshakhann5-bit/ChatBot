@@ -22,3 +22,31 @@ def get_hr_case_details(case_id:int):
       
   finally:
     db.close()    
+    
+def update_hr_case_status(case_id: int, new_status: str):
+  db=SessionLocal()
+  try:
+    hrcase=db.query(HRCase).filter(
+      HRCase.case_id==case_id
+    ).first()
+    
+    if hrcase is None:
+      raise HRCaseNotFoundError("HRCase Not Found")
+    
+    hrcase.status=new_status
+    
+    db.commit()
+    db.refresh(hrcase)
+      
+    return{
+        "case_id":hrcase.case_id,
+        "employee_id":hrcase.employee_id,
+        "subject":hrcase.subject,
+        "description":hrcase.description,
+        "status":hrcase.status
+      }
+      
+  finally:
+    db.close() 
+  
+  

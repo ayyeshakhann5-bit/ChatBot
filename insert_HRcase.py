@@ -1,5 +1,4 @@
 from app.database.database import SessionLocal
-from app.models.employee import Employee
 from app.models.hr_case import HRCase
 
 db=SessionLocal()

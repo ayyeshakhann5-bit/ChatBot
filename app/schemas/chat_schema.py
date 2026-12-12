@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional,Literal
 
 from pydantic import BaseModel,Field,ConfigDict
 
@@ -24,3 +24,6 @@ class HRCaseResponse(BaseModel):
   subject:str
   description:str
   status:str  
+  
+class UpdateHRCaseStatusRequest(BaseModel):
+  new_status:Literal["Open", "In Progress", "Closed"]
