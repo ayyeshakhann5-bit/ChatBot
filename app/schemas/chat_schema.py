@@ -45,3 +45,10 @@ class ConversationResponse(BaseModel):
   employee_id:int
   created_at:datetime
   is_active:bool  
+  
+class ConversationMessageResponse(BaseModel):
+  message_id:int
+  conversation_id:str
+  sender:str
+  message_text:str
+  created_at:datetime  

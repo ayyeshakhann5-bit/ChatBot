@@ -5,10 +5,10 @@ db=SessionLocal()
 
 try:
   employee=Employee(
-    employee_id=101,
-    name="Ayesha",
-    email="ayesha@gmail.com",
-    department="Engineering"
+    employee_id=103,
+    name="test2",
+    email="test2@gmail.com",
+    department="IT"
   )
   
   db.add(employee)

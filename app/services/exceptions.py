@@ -9,3 +9,6 @@ class PayrollNotFound(Exception):
 
 class ConversationNotFound(Exception):
   pass
+
+class ConversationMessageNotFound(Exception):
+  pass
