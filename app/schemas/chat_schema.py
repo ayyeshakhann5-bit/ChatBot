@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Optional,Literal
 
 from pydantic import BaseModel,Field,ConfigDict
@@ -38,3 +39,9 @@ class PayrollResponse(BaseModel):
   allowances:float
   deductions:float  
   net_salary:float  
+  
+class ConversationResponse(BaseModel):
+  conversation_id:str
+  employee_id:int
+  created_at:datetime
+  is_active:bool  

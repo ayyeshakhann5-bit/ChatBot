@@ -6,3 +6,6 @@ class HRCaseNotFoundError(Exception):
 
 class PayrollNotFound(Exception):
   pass
+
+class ConversationNotFound(Exception):
+  pass
