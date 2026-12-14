@@ -8,7 +8,7 @@ def get_conversation_context(conversation_id:str):
   try:
     conversation_message=db.query(ConversationMessages).filter(
     ConversationMessages.conversation_id==conversation_id
-    ).order_by(desc(ConversationMessages.created_at)).limit(10).all()
+    ).order_by(desc(ConversationMessages.created_at),desc(ConversationMessages.message_id)).limit(10).all()
         
     conversation_message.reverse()
     

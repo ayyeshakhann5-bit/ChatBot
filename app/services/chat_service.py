@@ -5,6 +5,7 @@ from app.models.employee import Employee
 from app.models.conversation import Conversation
 from app.services.conversation_context_service import get_conversation_context
 from app.models.conversation_messages import ConversationMessages
+from app.services.llm_service import generate_response
 
 logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger(__name__)
@@ -32,6 +33,9 @@ def process_chat(employee_id:int,message:str,conversation_id: str):
      
       conversation_context=get_conversation_context(conversation_id)
       
+      for row in conversation_context:
+        print(row.sender,":",row.message_text)
+      
       new_message=ConversationMessages(
         conversation_id=conversation_id,
         sender="employee",
@@ -39,10 +43,7 @@ def process_chat(employee_id:int,message:str,conversation_id: str):
       )
       
       
-      
-      
-      
-      assistant_response=f"Hello {employee.name}! How can I help you with your HR queries?"
+      assistant_response=generate_response(message,conversation_context)
       
       conversationMessages=ConversationMessages(
         conversation_id=conversation_id,  

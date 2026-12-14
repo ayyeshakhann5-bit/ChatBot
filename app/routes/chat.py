@@ -13,7 +13,8 @@ router=APIRouter()
 def chat(request:ChatRequest):
   return process_chat(
     employee_id=request.employee_id,
-    message=request.message
+    message=request.message,
+    conversation_id=request.conversation_id
   )
   
 @router.get("/employee/{employee_id}",response_model=EmployeeProfileResponse)  
@@ -53,3 +54,4 @@ def conversation_messages(conversation_id:str):
   return get_conversation_messages(
     conversation_id=conversation_id
   )  
+  

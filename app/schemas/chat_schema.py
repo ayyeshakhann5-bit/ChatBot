@@ -6,6 +6,7 @@ from pydantic import BaseModel,Field,ConfigDict
 class ChatRequest(BaseModel):
   employee_id:int=Field(gt=0)
   message:str=Field(min_length=1,max_length=500)
+  conversation_id: str=Field(min_length=1)
   
 class ChatResponse(BaseModel):
   employee_id:int
