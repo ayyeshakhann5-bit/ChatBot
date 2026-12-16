@@ -2,11 +2,11 @@ from app.database.database import SessionLocal
 from app.models.hr_case import HRCase
 from app.services.exceptions import HRCaseNotFoundError
 
-def get_hr_case_details(case_id:int):
+def get_hr_case_details(employee_id:int):
   db=SessionLocal()
   try:
     hrcase=db.query(HRCase).filter(
-      HRCase.case_id==case_id
+      HRCase.employee_id==employee_id
     ).first()
     
     if hrcase is None:

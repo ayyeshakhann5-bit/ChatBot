@@ -6,6 +6,9 @@ from app.models.conversation import Conversation
 from app.services.conversation_context_service import get_conversation_context
 from app.models.conversation_messages import ConversationMessages
 from app.services.llm_service import generate_response
+from app.services.employee_service import get_employee_profile
+from app.services.payroll_service import get_payroll_details
+from app.services.hr_case_service import get_hr_case_details
 
 logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger(__name__)
@@ -41,15 +44,22 @@ def process_chat(employee_id:int,message:str,conversation_id: str):
         sender="employee",
         message_text=message
       )
+      employee_data=get_employee_profile(employee_id)
+      payroll_data=get_payroll_details(employee_id)
+      print("payroll data type:",type(payroll_data).__name__)
+      print("payroll returned:",payroll_data)
+      hr_data=get_hr_case_details(employee_id)
       
       
-      assistant_response=generate_response(message,conversation_context)
+      assistant_response=generate_response(message,conversation_context,employee_data,payroll_data,hr_data)
       
       conversationMessages=ConversationMessages(
         conversation_id=conversation_id,  
         sender="assistant",
         message_text=assistant_response
       )
+      
+      
       
       db.add(new_message)
       db.add(conversationMessages)

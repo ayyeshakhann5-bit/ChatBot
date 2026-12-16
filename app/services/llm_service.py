@@ -1,6 +1,10 @@
 from google import genai
+import logging
+from app.services.exceptions import ChatServiceError
 
+logger=logging.getLogger(__name__)
 client=genai.Client()
+
 
 def format_db_rows(rows):
     readable_messages=[]
@@ -13,22 +17,52 @@ def format_db_rows(rows):
       
     return "\n".join(readable_messages)
 
-def generate_response(message:str,conversation_context):
+def generate_response(message:str,conversation_context,employee_data,payroll_data,hr_data):
   formatted_context=format_db_rows(conversation_context)
-  print("========== CONVERSATION CONTEXT ==========")
+
   print(formatted_context)
-  print("==========================================")
-  prompt=f"""Previous Conversation:{formatted_context}
+  system_instruction = """
+  You are an AI-powered HR assistant for an organization.
+
+  Your responsibilities:
+  1. Answer employee HR-related questions.
+  2. Use the previous conversation to understand follow-up questions.
+  3. Give clear, simple and professional answers.
+  4. If you don't have enough information, ask the employee for clarification.
+  5. Never invent employee details, payroll information, leave balances, or HR policies.
+  6. If a question is unrelated to HR, politely explain that you specialize in HR support.
+  """
+  prompt=f"""
+  Emplyee_information:{employee_data}
+  Payroll Information:{payroll_data}
+  HR Case Information:{hr_data}
+  Previous Conversation:{formatted_context}
   Current Employee Message:{message}"""
-  
-  print("========== FINAL PROMPT ==========")
   print(prompt)
-  print("==================================")
-  response=client.models.generate_content(
-  model="gemini-3.5-flash-lite",
-  contents=prompt
-  )
+  print("PAYROLL DATA RECEIVED BY GEMINI:")
+  print(payroll_data)
   
-  return response.text
+  try:
+    response=client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents=prompt,
+    config={
+      "system_instruction":system_instruction,
+    }
+    )
+    
+    if not response.text:
+      raise ChatServiceError("Gemini returned an empty response.")
+  
+    return response.text
+  
+  except ChatServiceError:
+    raise
+  
+  except Exception as e:
+    logger.exception("Gemini API Failed")
+    raise ChatServiceError(
+      "Unable to generate a response. Please try again later."
+    )from e
   
   

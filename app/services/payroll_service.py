@@ -2,11 +2,12 @@ from app.database.database import SessionLocal
 from app.models.payroll import Payroll
 from app.services.exceptions import PayrollNotFound
 
-def get_payroll_details(payroll_id:int):
+def get_payroll_details(employee_id:int):
+  
   db=SessionLocal()
   try:
       payroll=db.query(Payroll).filter(
-    Payroll.payroll_id==payroll_id
+    Payroll.employee_id==employee_id
   ).first()
   
       if payroll is None:

@@ -1,6 +1,6 @@
 from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse
-from app.services.exceptions import EmployeeNotFoundError,HRCaseNotFoundError,PayrollNotFound
+from app.services.exceptions import EmployeeNotFoundError,HRCaseNotFoundError,PayrollNotFound,ChatServiceError
 
 from app.routes.chat import router
 import logging
@@ -59,7 +59,15 @@ async def payroll_not_found(
     status_code=404,
     content={"details":str(exc)}
   )  
-  
+@app.exception_handler(ChatServiceError)  
+async def chat_service_not_found(
+  request:Request,
+  exc:ChatServiceError
+):
+  return JSONResponse(
+    status_code=404,
+    content={"details":str(exc)}
+  )    
 
 app.include_router(router)
 

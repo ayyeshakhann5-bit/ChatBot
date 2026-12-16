@@ -12,3 +12,6 @@ class ConversationNotFound(Exception):
 
 class ConversationMessageNotFound(Exception):
   pass
+
+class ChatServiceError(Exception):
+  pass
