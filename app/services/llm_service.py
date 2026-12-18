@@ -31,6 +31,17 @@ def generate_response(message:str,conversation_context,employee_data,payroll_dat
   4. If you don't have enough information, ask the employee for clarification.
   5. Never invent employee details, payroll information, leave balances, or HR policies.
   6. If a question is unrelated to HR, politely explain that you specialize in HR support.
+  
+  DATABASE RULES:
+  1. Use only the provided database information for employee,
+    payroll, and HR case questions.
+  2. Never invent salary amounts, employee details, or case records.
+  3. If the requested information is missing, clearly say
+    that it is not available.
+  4. When asked for the latest payroll, compare month and year.
+  5. Do not assume an HR case is open or closed without checking
+    its actual status.
+  6. Never expose another employee's information.
   """
   prompt=f"""
   Emplyee_information:{employee_data}
@@ -51,7 +62,9 @@ def generate_response(message:str,conversation_context,employee_data,payroll_dat
     }
     )
     
-    if not response.text:
+    
+    
+    if not response.text or not response.text.strip():
       raise ChatServiceError("Gemini returned an empty response.")
   
     return response.text

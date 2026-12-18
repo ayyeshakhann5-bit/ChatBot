@@ -1,12 +1,21 @@
 from datetime import datetime
 from typing import Optional,Literal
 
-from pydantic import BaseModel,Field,ConfigDict
+from pydantic import BaseModel,Field,ConfigDict,field_validator
 
 class ChatRequest(BaseModel):
   employee_id:int=Field(gt=0)
-  message:str=Field(min_length=1,max_length=500)
+  message:str=Field(min_length=1,max_length=500,stripe_whitespace=True)
   conversation_id: str=Field(min_length=1)
+  
+  @field_validator("message")
+  @classmethod
+  def validate_message(cls,value):
+    if not any(char.isalnum() for char in value):
+      raise ValueError("Message must contain letter or numbers.")
+    return value
+  
+  
   
 class ChatResponse(BaseModel):
   employee_id:int
