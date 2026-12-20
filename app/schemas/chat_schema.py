@@ -62,3 +62,9 @@ class ConversationMessageResponse(BaseModel):
   sender:str
   message_text:str
   created_at:datetime  
+  
+class WorkdayPayrollResponse(BaseModel):
+    employee_id: int = Field(gt=0)
+    employee_name: str
+    monthly_salary: float = Field(ge=0)
+    currency: str  

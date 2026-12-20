@@ -15,3 +15,10 @@ class ConversationMessageNotFound(Exception):
 
 class ChatServiceError(Exception):
   pass
+
+class WorkdayAuthenticationError(Exception):
+    pass
+class WorkdayServiceUnavailableError(Exception):
+    pass 
+class WorkdayAPIError(Exception):
+    pass   

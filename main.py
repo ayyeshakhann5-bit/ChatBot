@@ -1,6 +1,6 @@
 from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse
-from app.services.exceptions import EmployeeNotFoundError,HRCaseNotFoundError,PayrollNotFound,ChatServiceError
+from app.services.exceptions import EmployeeNotFoundError,HRCaseNotFoundError,PayrollNotFound,ChatServiceError,WorkdayAuthenticationError,WorkdayServiceUnavailableError,WorkdayAPIError
 
 from app.routes.chat import router
 import logging
@@ -67,7 +67,37 @@ async def chat_service_not_found(
   return JSONResponse(
     status_code=404,
     content={"details":str(exc)}
+  )   
+@app.exception_handler(WorkdayAuthenticationError)  
+async def chat_service_not_found(
+  request:Request,
+  exc:WorkdayAuthenticationError
+):
+  return JSONResponse(
+    status_code=502,
+    content={"details":str(exc)}
   )    
+  
+@app.exception_handler(WorkdayServiceUnavailableError)  
+async def chat_service_not_found(
+  request:Request,
+  exc:WorkdayServiceUnavailableError
+):
+  return JSONResponse(
+    status_code=503,
+    content={"details":str(exc)}
+  )      
+  
+@app.exception_handler(WorkdayAPIError)  
+async def chat_service_not_found(
+  request:Request,
+  exc:WorkdayAPIError
+):
+  return JSONResponse(
+    status_code=504,
+    content={"details":str(exc)}
+  )    
+   
 
 app.include_router(router)
 

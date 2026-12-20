@@ -17,7 +17,7 @@ def format_db_rows(rows):
       
     return "\n".join(readable_messages)
 
-def generate_response(message:str,conversation_context,employee_data,payroll_data,hr_data):
+def generate_response(message:str,conversation_context,employee_data,payroll_data,hr_data,policy_context):
   formatted_context=format_db_rows(conversation_context)
 
   print(formatted_context)
@@ -31,6 +31,28 @@ def generate_response(message:str,conversation_context,employee_data,payroll_dat
   4. If you don't have enough information, ask the employee for clarification.
   5. Never invent employee details, payroll information, leave balances, or HR policies.
   6. If a question is unrelated to HR, politely explain that you specialize in HR support.
+  7.If payroll_data or hr_case_data is empty,
+    do not treat it as an error.
+
+  8.If the employee asks about payroll and no payroll
+  records are available, explain that no payroll
+  records are currently available.
+
+  9.If the employee asks about HR cases and no cases
+  are available, explain that no HR cases are recorded.
+
+  10.Continue answering other questions using the
+  available employee information and HR policy context.
+  
+  11.Payroll information must come from the provided payroll_data.
+  12.If payroll_data is None or empty, never guess or invent a salary.
+  13.Inform the employee that payroll information is unavailable
+    and ask them to contact HR.
+  14.Never use previous conversation messages as a substitute
+    for missing payroll records.
+  15.Never expose raw Python values such as None,
+  dictionaries, or internal variable names to employees.
+  16.Always communicate missing information naturally.
   
   DATABASE RULES:
   1. Use only the provided database information for employee,
@@ -42,11 +64,13 @@ def generate_response(message:str,conversation_context,employee_data,payroll_dat
   5. Do not assume an HR case is open or closed without checking
     its actual status.
   6. Never expose another employee's information.
+
   """
   prompt=f"""
   Emplyee_information:{employee_data}
   Payroll Information:{payroll_data}
   HR Case Information:{hr_data}
+  HR Policy Context:{policy_context}
   Previous Conversation:{formatted_context}
   Current Employee Message:{message}"""
   print(prompt)

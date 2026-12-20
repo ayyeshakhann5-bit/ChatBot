@@ -2,6 +2,29 @@ from app.database.database import SessionLocal
 from app.models.payroll import Payroll
 from app.services.exceptions import PayrollNotFound
 
+def get_payroll(employee_id:int):
+  db=SessionLocal()
+  try:
+    payrolls=db.query(Payroll).filter(
+      Payroll.employee_id==employee_id
+    ).all()
+    
+    return [
+      {
+     "payroll_id":allPayroll.payroll_id,
+    "employee_id":allPayroll.employee_id,
+    "month":allPayroll.month,
+    "year":allPayroll.year,
+    "basic_salary":allPayroll.basic_salary,
+    "allowances":allPayroll.allowances,
+    "deductions":allPayroll.deductions,
+    "net_salary":allPayroll.net_salary        
+      }
+      for allPayroll in payrolls
+    ]
+  finally:
+    db.close()  
+
 def get_payroll_details(employee_id:int):
   
   db=SessionLocal()
