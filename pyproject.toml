@@ -11,6 +11,7 @@ dependencies = [
     "psycopg2-binary>=2.9.13",
     "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.4",
+    "pydantic[email]>=2.14.4",
     "pymupdf>=2.3",
     "python-dotenv>=1.2.4",
     "python-jose[cryptography]>=3.5.0",

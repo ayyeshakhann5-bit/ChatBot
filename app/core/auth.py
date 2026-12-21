@@ -1,9 +1,13 @@
 from fastapi.security import OAuth2PasswordBearer
 from fastapi import Depends,HTTPException,status
+from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 from app.core.security import decode_access_token
+
+security=HTTPBearer()
 oauth2_scheme=OAuth2PasswordBearer(tokenUrl="/auth/login")
 
-def get_current_employee(token:str=Depends(oauth2_scheme)):
+def get_current_employee(credentials:HTTPAuthorizationCredentials=Depends(security)):
+  token=credentials.credentials
   payload=decode_access_token(token)
   
   if payload is None:
