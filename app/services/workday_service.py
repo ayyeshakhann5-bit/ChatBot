@@ -1,19 +1,17 @@
 import httpx
-import os
 import time
-from dotenv import load_dotenv
 from app.services.exceptions import WorkdayAuthenticationError,WorkdayServiceUnavailableError,WorkdayAPIError
 import logging
 from app.schemas.chat_schema import WorkdayPayrollResponse
 from pydantic import ValidationError
 from tenacity import retry,stop_after_attempt,wait_fixed,retry_if_exception,before_sleep_log
+from app.core.config import settings
 logger=logging.getLogger(__name__)
-load_dotenv()
 
-WORKDAY_API_URL = os.getenv("WORKDAY_API_URL")
-WORKDAY_API_KEY = os.getenv("WORKDAY_API_KEY")
 
-if not WORKDAY_API_URL or not WORKDAY_API_KEY:
+
+
+if not settings.WORKDAY_API_URL or not settings.WORKDAY_API_KEY:
     raise RuntimeError(
         "Workday API URL or API key is missing from environment variables"
     )
@@ -39,11 +37,11 @@ def make_workday_request(url,headers):
   return response
 
 def get_workday_payroll(employee_id:int):
-  url=f"{WORKDAY_API_URL}/workday/payroll/{employee_id}"
+  url=f"{settings.WORKDAY_API_URL}/workday/payroll/{employee_id}"
   try:
     start_time=time.perf_counter()
     headers={
-      "x-api-key":WORKDAY_API_KEY
+      "x-api-key":settings.WORKDAY_API_KEY
     }
     response=make_workday_request(url,headers)
     total_time=time.perf_counter()-start_time

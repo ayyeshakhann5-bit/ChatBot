@@ -1,9 +1,12 @@
 from google import genai
 import logging
 from app.services.exceptions import ChatServiceError
+from app.core.config import settings
 
 logger=logging.getLogger(__name__)
-client=genai.Client()
+client=genai.Client(
+  api_key=settings.GEMINI_API_KEY
+)
 
 
 def format_db_rows(rows):
