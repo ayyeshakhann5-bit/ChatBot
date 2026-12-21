@@ -1,7 +1,7 @@
 from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse
 from app.services.exceptions import EmployeeNotFoundError,HRCaseNotFoundError,PayrollNotFound,ChatServiceError,WorkdayAuthenticationError,WorkdayServiceUnavailableError,WorkdayAPIError
-
+from app.routes.health_router import router as health_router
 from app.routes.chat import router
 import logging
 import time
@@ -100,6 +100,7 @@ async def chat_service_not_found(
    
 
 app.include_router(router)
+app.include_router(health_router)
 
 
 

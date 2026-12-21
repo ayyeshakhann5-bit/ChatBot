@@ -1,6 +1,6 @@
 from fastapi import FastAPI,HTTPException,Header
 app = FastAPI(title="Mock Workday API")
-
+import time
 WORKDAY_API_KEY = "workday-secret-123"
 
 # Sample payroll data
@@ -31,8 +31,7 @@ def get_employee_payroll(employee_id: int,x_api_key:str=Header(None)):
       raise HTTPException(
           status_code=401,
           detail="Invalid API Key"
-      )
-     
+      )  
   payroll=payroll_data.get(employee_id)
   
   if payroll is None:
@@ -49,4 +48,9 @@ def test_error():
         status_code=500,
         detail="Simulated Workday server error"
     ) 
+    
+@app.get("/workday/test-timeout")    
+def test_timeout():
+    time.sleep(8)
+    return {"message":"Workday Responded"}
 
