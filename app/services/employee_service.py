@@ -23,3 +23,24 @@ def get_employee_profile(employee_id:int):
     finally:
       db.close()
       
+      
+def get_all_employees():
+  db=SessionLocal()
+  
+  try:
+      all_profile=db.query(Employee).all()
+      
+      return[
+        {
+                "employee_id": employee.employee_id,
+                "name": employee.name,
+                "email": employee.email,
+                "department": employee.department,
+                "role": employee.role          
+        }
+        for employee in all_profile
+      ]   
+      
+  finally:
+    db.close()    
+      

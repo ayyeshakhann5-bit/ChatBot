@@ -14,7 +14,8 @@ def authenticate_employee(db:Session,email:str,passord:str):
     return None
   
   access_token=create_access_token(
-    {"sub":str(employee.employee_id)}
+    {"sub":str(employee.employee_id),
+     "role":employee.role}
   )
   
   return{

@@ -9,6 +9,7 @@ class Employee(Base):
   email=Column(String(150),unique=True,nullable=False)
   password_hash = Column(String(255), nullable=True)
   department=Column(String(100),nullable=True)
+  role=Column(String(200),nullable=False,default="employee")
   
   cases = relationship("HRCase", back_populates="employee")  
   payroll_records = relationship(

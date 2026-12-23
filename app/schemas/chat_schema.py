@@ -68,3 +68,15 @@ class WorkdayPayrollResponse(BaseModel):
     employee_name: str
     monthly_salary: float = Field(ge=0)
     currency: str  
+    
+class AuthenticatedChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+    conversation_id: str | None = None    
+    
+    @field_validator("message")
+    @classmethod
+    def validate_message(cls,value):
+      if not value.strip():
+        raise ValueError("Message cannot be empty")
+      
+      return value

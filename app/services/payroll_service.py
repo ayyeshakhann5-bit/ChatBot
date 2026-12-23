@@ -1,12 +1,13 @@
 from app.database.database import SessionLocal
 from app.models.payroll import Payroll
 from app.services.exceptions import PayrollNotFound
+from fastapi import Depends
 
-def get_payroll(employee_id:int):
+def get_payroll(payroll_id:int):
   db=SessionLocal()
   try:
     payrolls=db.query(Payroll).filter(
-      Payroll.employee_id==employee_id
+      Payroll.payroll_id==payroll_id,
     ).all()
     
     return [
@@ -25,11 +26,12 @@ def get_payroll(employee_id:int):
   finally:
     db.close()  
 
-def get_payroll_details(employee_id:int):
+def get_payroll_details(payroll_id:int,employee_id:int):
   
   db=SessionLocal()
   try:
       payroll=db.query(Payroll).filter(
+     Payroll.payroll_id==payroll_id,   
     Payroll.employee_id==employee_id
   ).first()
   

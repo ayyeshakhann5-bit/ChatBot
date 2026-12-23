@@ -22,10 +22,11 @@ def get_employee_hr_cases(employee_id:int):
   finally:
     db.close()  
 
-def get_hr_case_details(employee_id:int):
+def get_hr_case_details(case_id:int,employee_id:int):
   db=SessionLocal()
   try:
     hrcase=db.query(HRCase).filter(
+      HRCase.case_id==case_id,
       HRCase.employee_id==employee_id
     ).first()
     
@@ -43,11 +44,11 @@ def get_hr_case_details(employee_id:int):
   finally:
     db.close()    
     
-def update_hr_case_status(case_id: int, new_status: str):
+def update_hr_case_status(case_id: int,new_status: str):
   db=SessionLocal()
   try:
     hrcase=db.query(HRCase).filter(
-      HRCase.case_id==case_id
+      HRCase.case_id==case_id,
     ).first()
     
     if hrcase is None:
@@ -69,4 +70,24 @@ def update_hr_case_status(case_id: int, new_status: str):
   finally:
     db.close() 
   
+def get_all_hr_cases():
+  db=SessionLocal()
+  try:
+    hrcases=db.query(HRCase).all()
+    
+    return[
+      {
+       "case_id": case.case_id,
+       "employee_id": case.employee_id,
+       "subject": case.subject,
+       "description": case.description,
+       "status": case.status
+        
+      }
+      
+      for case in hrcases
+    ]
+    
+  finally:
+    db.close()  
   
