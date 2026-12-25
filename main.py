@@ -10,6 +10,8 @@ from app.core.rate_limiter import limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi import _rate_limit_exceeded_handler
 from fastapi.middleware.cors import CORSMiddleware
+from app.routes.image import router as image_router
+from app.routes.resume import router as resume_router
 
 logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger(__name__)
@@ -123,6 +125,8 @@ async def chat_service_not_found(
 app.include_router(router)
 app.include_router(health_router)
 app.include_router(auth_router)
+app.include_router(image_router)
+app.include_router(resume_router)
 
 
 
