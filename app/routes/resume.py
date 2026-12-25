@@ -6,13 +6,13 @@ router=APIRouter(prefix="/resumes",tags=["Resume Analyzer"])
 @router.post("/analyze")
 async def analyze_resume(file:UploadFile=File(...),job_description:str=Form(...)):
   if file.content_type!="application/pdf":
-    raise HTTPException(413,"Please upload a PDF file")
+    raise HTTPException(400,"Please upload a PDF file")
   
   max_size=5*1024*1024
   pdf_bytes=await file.read(max_size+1)
   
   if len(pdf_bytes)>max_size:
-    raise HTTPException(400,"Invalid PDF File")
+    raise HTTPException(413,"Invalid PDF File")
   
   try:
     text=extract_resume_from_bytes(pdf_bytes)
