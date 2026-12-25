@@ -22,6 +22,7 @@ def check_workday_health():
     )
     
     response.raise_for_status()
+    
     response_time=time.perf_counter()-start_time
     
     logger.info(
@@ -32,7 +33,13 @@ def check_workday_health():
       "status":"healthy",
       "response_time_seconds":round(response_time,2)
     }
-    
+  except httpx.TimeoutException:
+    logger.error("Workday health check timed out")
+    return{
+      "service":"Workday",
+      "status":"unavailable",
+      "reason":"Request Timeout"      
+    }      
   except httpx.RequestError:
     logger.error("Unable to connect to Workday")
     return{
@@ -41,10 +48,12 @@ def check_workday_health():
       "reason":"Connection Failed"
     }
     
-  except httpx.TimeoutException:
-    logger.error("Workday health check timed out")
+  except httpx.HTTPStatusError as exc:
+    logger.error(f"Workday returned HTTP {exc.response.status_code}")  
     return{
-      "service":"Workday",
-      "status":"unavailable",
-      "reason":"Request Timeout"      
+        "service": "workday",
+        "status": "unavailable",
+        "reason": "External service returned an error"      
     }   
+    
+ 

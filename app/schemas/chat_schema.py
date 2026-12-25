@@ -5,7 +5,7 @@ from pydantic import BaseModel,Field,ConfigDict,field_validator
 
 class ChatRequest(BaseModel):
   employee_id:int=Field(gt=0)
-  message:str=Field(min_length=1,max_length=500,stripe_whitespace=True)
+  message:str=Field(min_length=1,max_length=500,strip_whitespace=True)
   conversation_id: str=Field(min_length=1)
   
   @field_validator("message")

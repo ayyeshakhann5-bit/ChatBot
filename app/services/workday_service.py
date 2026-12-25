@@ -9,8 +9,6 @@ from app.core.config import settings
 logger=logging.getLogger(__name__)
 
 
-
-
 if not settings.WORKDAY_API_URL or not settings.WORKDAY_API_KEY:
     raise RuntimeError(
         "Workday API URL or API key is missing from environment variables"

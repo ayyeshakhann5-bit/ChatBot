@@ -8,8 +8,11 @@ from app.models.employee import Employee
 from app.services.workday_service import get_workday_payroll
 from app.models.hr_case import HRCase
 from app.services.hr_case_service import get_all_hr_cases
-from app.services.employee_service import get_all_employees
-router=APIRouter(prefix="/auth",tags=["Authentication"])
+from app.services.employee_service import get_all_employees,get_employee_profile
+from fastapi import Request
+from app.core.rate_limiter import limiter
+router=APIRouter(prefix="/auth",tags=["Authentication"]) 
+
 
 def get_db():
   db=SessionLocal()
@@ -19,9 +22,9 @@ def get_db():
     db.close()
     
 @router.post("/auth",response_model=TokenResponse)
-
-def login(request:LoginRequest,db:Session=Depends(get_db)):
-  token=authenticate_employee(db,request.email,request.password)
+@limiter.limit("5/minute")
+def login(request:Request,login_data:LoginRequest,db:Session=Depends(get_db)):
+  token=authenticate_employee(db,login_data.email,login_data.password)
   
   if not token:
     raise HTTPException(
@@ -33,23 +36,17 @@ def login(request:LoginRequest,db:Session=Depends(get_db)):
 
 @router.get("/me")
 def get_my_profile(employee_id:int=Depends(get_current_employee),db:Session=Depends(get_db)):
-  employee=db.query(Employee).filter(
-    Employee.employee_id==employee_id
-  ).first()
+  employee=get_employee_profile(db,employee_id)
   
   if not employee:
     raise HTTPException(
       status_code=404,
       detail="Employee Not Found"
     )
-    
-  return {
-        "employee_id": employee.employee_id,
-        "name": employee.name,
-        "email": employee.email,
-        "department": employee.department
-    }
   
+  return employee
+    
+
 @router.get("/my-payroll")
 def get_my_payroll(employee_id:int=Depends(get_current_employee)):
   payroll=get_workday_payroll(employee_id)
@@ -70,7 +67,7 @@ def get_my_cases(employee_id:int=Depends(get_current_employee),db:Session=Depend
   return cases
 
 @router.get("/admin/hr-cases")
-def admin_get_all_hr_cases(employee_id:int=Depends(get_current_employee)):
+def admin_get_all_hr_cases(employee_id:int=Depends(get_current_hr_admin)):
   return get_all_hr_cases()
 
 @router.get("/admin/employee_profile")

@@ -15,7 +15,13 @@ dependencies = [
     "pymupdf>=2.3",
     "python-dotenv>=1.2.4",
     "python-jose[cryptography]>=3.5.0",
+    "slowapi>=0.1.10",
     "sqlalchemy>=2.1.10",
     "tenacity>=9.1.4",
     "uvicorn>=0.57.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
 ]

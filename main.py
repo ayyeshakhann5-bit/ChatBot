@@ -6,15 +6,34 @@ from app.routes.chat import router
 from app.routes.auth_router import router as auth_router
 import logging
 import time
+from app.core.rate_limiter import limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi import _rate_limit_exceeded_handler
+from fastapi.middleware.cors import CORSMiddleware
 
 logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger(__name__)
 
 
-
 app=FastAPI(
   title=  "Enterprise HR Chatbot",
   description="AI-powered HR Employee Support API"
+)
+
+app.add_middleware(
+  CORSMiddleware,
+  allow_origins=[""],
+  allow_credentials=True,
+  allow_methods=["*"],
+  allow_headers=["*"]
+)
+
+app.state.limiter=limiter
+print("Limiter registered:",hasattr(app.state,"limiter"))
+print("App instance:",id(app))
+app.add_exception_handler(
+  RateLimitExceeded,
+  _rate_limit_exceeded_handler
 )
 
 @app.middleware("http")
@@ -98,7 +117,8 @@ async def chat_service_not_found(
     status_code=504,
     content={"details":str(exc)}
   )    
-   
+ 
+
 
 app.include_router(router)
 app.include_router(health_router)
