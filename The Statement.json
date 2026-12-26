@@ -1,0 +1,1 @@
+{"text": " What is my annual salary?", "segments": [{"id": 0, "seek": 0, "start": 0.0, "end": 3.0, "text": " What is my annual salary?", "tokens": [50364, 708, 307, 452, 9784, 15360, 30, 50514], "temperature": 0.0, "avg_logprob": -0.3982946077982585, "compression_ratio": 0.7575757575757576, "no_speech_prob": 0.02951730042695999}], "language": "en"}

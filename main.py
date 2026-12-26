@@ -12,6 +12,7 @@ from slowapi import _rate_limit_exceeded_handler
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes.image import router as image_router
 from app.routes.resume import router as resume_router
+from app.routes.voice import router as voice_router
 
 logging.basicConfig(level=logging.INFO)
 logger=logging.getLogger(__name__)
@@ -127,6 +128,7 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(image_router)
 app.include_router(resume_router)
+app.include_router(voice_router)
 
 
 

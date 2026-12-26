@@ -4,9 +4,12 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.168.0",
+    "ffmpeg>=1.4",
     "google-genai>=3.9.0",
     "httpx>=0.29.0",
+    "imageio-ffmpeg>=0.8.2",
     "openai>=3.68.0",
+    "openai-whisper>=20250625",
     "opencv-python-headless>=4.14,<5",
     "pgvector>=0.5.1",
     "psycopg2-binary>=2.9.13",
