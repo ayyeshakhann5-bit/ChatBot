@@ -1,9 +1,10 @@
 from app.database.database import SessionLocal
 from app.models.employee import Employee
+from sqlalchemy.orm import Session
 from app.services.exceptions import EmployeeNotFoundError
 
 
-def get_employee_profile(employee_id:int):
+def get_employee_profile(db:Session,employee_id:int):
     db=SessionLocal()
     try:
       employee=db.query(Employee).filter(

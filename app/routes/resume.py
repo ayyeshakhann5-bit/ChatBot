@@ -1,6 +1,9 @@
 from fastapi import APIRouter,UploadFile,File,HTTPException,Form
 from app.services.resume_service import extract_skills,extract_resume_from_bytes,match_skills
 from pypdf.errors import PdfReadError
+
+
+
 router=APIRouter(prefix="/resumes",tags=["Resume Analyzer"])
 
 @router.post("/analyze")

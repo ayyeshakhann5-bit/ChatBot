@@ -46,7 +46,7 @@ def process_chat(employee_id:int,message:str,conversation_id: str):
         sender="employee",
         message_text=message
       )
-      employee_data=get_employee_profile(employee_id)
+      employee_data=get_employee_profile(db,employee_id)
       payroll_data=get_workday_payroll(employee_id)
       print("payroll data type:",type(payroll_data).__name__)
       print("payroll returned:",payroll_data)

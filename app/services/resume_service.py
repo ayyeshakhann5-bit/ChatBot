@@ -1,8 +1,10 @@
 from pypdf import PdfReader
 from io import BytesIO
 import re
+from app.database.database import SessionLocal
 
 def extract_resume_text(pdf_path:str) ->str:
+  db=SessionLocal
   reader=PdfReader(pdf_path)
   pages=[]
   
