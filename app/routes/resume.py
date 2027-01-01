@@ -1,13 +1,16 @@
 from fastapi import APIRouter,UploadFile,File,HTTPException,Form
 from app.services.resume_service import extract_skills,extract_resume_from_bytes,match_skills
 from pypdf.errors import PdfReadError
-
+from fastapi import Depends
+from sqlalchemy.orm import Session
+from app.database.database import get_db
+from app.services.resume_service import save_resume_analysis
 
 
 router=APIRouter(prefix="/resumes",tags=["Resume Analyzer"])
 
 @router.post("/analyze")
-async def analyze_resume(file:UploadFile=File(...),job_description:str=Form(...)):
+async def analyze_resume(file:UploadFile=File(...),job_description:str=Form(...),db:Session=Depends(get_db)):
   if file.content_type!="application/pdf":
     raise HTTPException(400,"Please upload a PDF file")
   
@@ -26,11 +29,22 @@ async def analyze_resume(file:UploadFile=File(...),job_description:str=Form(...)
   if not text:
     raise HTTPException(422,"No Readable text found in PDF")
   
-  return{
-    "filename":file.filename,
-    "skills":extract_skills(text),
-    **match_skills(text,job_description)
-  }
+  resume=save_resume_analysis(
+    db=db,
+    filename=file.filename or "unknown.pdf",
+    resume_text=text,
+    job_description=job_description
+  )
+  
+  return {
+    "id": resume.id,
+    "filename": resume.filename,
+    "extracted_skills": resume.extracted_skills,
+    "required_skills": resume.required_skills,
+    "matched_skills": resume.matched_skills,
+    "missing_skills": resume.missing_skills,
+    "match_percentage": resume.match_percentage
+}
     
     
 

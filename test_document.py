@@ -1,9 +1,9 @@
-from app.services.document_service import extract_text_from_pdf,chunk_text,process_document
-from app.services.embedding_service import generate_embedding,generate_chunk_embeddings
-from google import genai
+from app.services.document_service import process_document
+# from app.services.embedding_service import generate_embedding,generate_chunk_embeddings
+# from google import genai
 # client=genai.Client()
 
-file_path = "documents/sample_hr_policy_for_rag.pdf"
+file_path = "documents/HR_Policy_Handbook.pdf"
 
 # text=extract_text_from_pdf(file_path)
 
@@ -37,6 +37,6 @@ result=process_document(file_path)
 
 print("Total Chunks:",result["total_chunks"])
 print("Total Embeddings:",result["total_embeddings"])
-print("Stored chunks:",result["stored_chunks"])
+print("Stored chunks:",result["chunks_inserted"])
 
 

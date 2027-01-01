@@ -1,18 +1,17 @@
 from pypdf import PdfReader
 from io import BytesIO
 import re
-from app.database.database import SessionLocal
+from app.models.resume import Resume
+from sqlalchemy.orm import Session
 
 def extract_resume_text(pdf_path:str) ->str:
-  db=SessionLocal
   reader=PdfReader(pdf_path)
   pages=[]
-  
   for page in reader.pages:
     text=page.extract_text() or ""
-    pages.append(text)
-    
-    return "\n".join(pages).strip()
+    pages.append(text) 
+  return "\n".join(pages).strip()
+
 
 def extract_resume_from_bytes(pdf_bytes:bytes) ->str:
   reader=PdfReader(BytesIO(pdf_bytes))  
@@ -67,5 +66,37 @@ def match_skills(
         "missing_skills": missing,
         "match_percentage": score,
     }
+  
+def save_resume_analysis(
+  db:Session,
+  filename:str,
+  resume_text:str,
+  job_description:str
+):
+  extracted_skills=extract_skills(resume_text)
+  match_result=match_skills(
+    resume_text,
+    job_description
+  )  
+  
+  resume=Resume(
+    filename=filename,
+    extracted_skills=extracted_skills,
+    required_skills=match_result["required_skills"],
+    matched_skills=match_result["matched_skills"],
+    missing_skills=match_result["missing_skills"],
+    match_percentage=match_result["match_percentage"]
+  )
+  
+  try:
+    db.add(resume)
+    db.commit()
+    db.refresh(resume)
+    
+    return resume
+  
+  except Exception:
+    db.rollback()
+    raise
   
     

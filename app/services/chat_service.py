@@ -52,7 +52,9 @@ def process_chat(employee_id:int,message:str,conversation_id: str):
       print("payroll returned:",payroll_data)
       hr_data=get_employee_hr_cases(employee_id)
       retrieved_chunks=search_similar_chunks(message)
-      policy_context="\n\n".join(retrieved_chunks)
+      policy_context="\n\n".join(
+                                 chunk["chunk_text"] for chunk in retrieved_chunks
+                                 )
       print("RETRIEVED POLICY CONTEXT:")
       print(policy_context)
       
